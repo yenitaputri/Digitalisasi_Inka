@@ -71,10 +71,20 @@
         }
 
         .logo-inka {
-            width: 75px;
-            max-height: 30px;
-            object-fit: contain;
-        }
+    width: 75px;
+    height: 30px;
+    object-fit: contain;
+    display: block;
+}
+
+.logo-k3-navbar {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin-left: 20px;
+}
 
         .navbar-inka .navbar-nav .nav-link {
             color: white;
@@ -684,48 +694,193 @@
             -webkit-backdrop-filter: blur(9px);
         }
 
+        /* =============================================
+           SECTION BAWAH: HIMBAUAN K3LH + PORTAL HSE
+           Perubahan dibatasi pada section bagian bawah.
+        ============================================= */
         .portal-section {
-            padding: 100px 0 90px;
-            background: linear-gradient(
-                135deg,rgba(100,18,12,.9),rgba(188,38,23,.9)
-            ), url("{{ asset('assets/images/kereta 2.jpg') }}")
-               center / cover no-repeat;
-            color: white;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            min-height: 540px;
+            padding: 58px clamp(24px, 4.5vw, 72px) 78px;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            background:
+                linear-gradient(105deg, rgba(75, 13, 9, .84), rgba(151, 25, 18, .70)),
+                url("{{ asset('assets/images/kereta 2.jpg') }}") center 52% / cover no-repeat;
+        }
+
+        .portal-section::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 620px;
+            height: 620px;
+            left: -190px;
+            bottom: -510px;
+            border: 2px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+            box-shadow: 0 0 0 34px rgba(255,255,255,.035),
+                        0 0 0 72px rgba(255,255,255,.025);
+        }
+
+        .portal-section::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 62%;
+            height: 145px;
+            right: -8%;
+            bottom: -92px;
+            background: rgba(105, 12, 8, .38);
+            border-radius: 55% 0 0 0;
+            transform: rotate(-5deg);
+        }
+
+        .portal-layout {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            align-items: center;
+            gap: clamp(34px, 5vw, 76px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .portal-notice {
+            width: 100%;
+            max-width: 590px;
+            min-height: 0;
+            aspect-ratio: auto;
+            margin: 0 auto;
+            padding: clamp(27px, 3vw, 38px) clamp(25px, 3.2vw, 42px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #34211e;
+            background: rgba(255,255,255,.97);
+            border: 1px solid rgba(255,255,255,.9);
+            border-left: 6px solid #cf2918;
+            border-radius: 18px;
+            box-shadow: 0 18px 42px rgba(24, 7, 5, .25);
+            text-align: left;
+        }
+
+        .portal-notice .notice-kicker {
+            margin-bottom: 9px;
+            color: #a51e16;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .portal-notice h3 {
+            margin: 0 0 17px;
+            color: #8b1a12;
+            font-size: clamp(18px, 1.65vw, 23px);
+            line-height: 1.25;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .portal-notice ol {
+            margin: 0;
+            padding-left: 19px;
+            color: #393331;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .portal-notice li {
+            padding-left: 4px;
+            margin-bottom: 8px;
+        }
+
+        .portal-notice li:last-child { margin-bottom: 0; }
+
+        .portal-action {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .portal-action .portal-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 13px;
+            color: rgba(255,255,255,.88);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .portal-action .portal-eyebrow::before,
+        .portal-action .portal-eyebrow::after {
+            content: "";
+            width: 25px;
+            height: 1px;
+            background: rgba(255,255,255,.72);
         }
 
         .portal-content h2 {
-            font-size: clamp(24px,3vw,36px);
-            font-weight: 700;
+            margin: 0;
+            color: #fff;
+            font-size: clamp(29px, 3.1vw, 43px);
+            font-weight: 800;
+            line-height: 1.16;
+            letter-spacing: -.8px;
+            text-shadow: 0 2px 12px rgba(0,0,0,.2);
         }
 
         .portal-content p {
-            max-width: 620px;
-            margin: 18px auto 25px;
+            max-width: 510px;
+            margin: 17px auto 26px;
+            color: rgba(255,255,255,.94);
             font-size: 13px;
-            line-height: 1.9;
+            line-height: 1.8;
         }
 
         .btn-portal-white {
-            background: white;
-            border: none;
-            color: #68160d;
-            font-weight: 600;
-            font-size: 13px;
-            padding: 12px 26px;
-            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 205px;
+            padding: 13px 28px;
+            border: 1px solid rgba(255,255,255,.75);
+            border-radius: 9px;
+            background: #fff;
+            color: #8d1b12;
+            font-size: 15px;
+            font-weight: 800;
+            box-shadow: 0 9px 24px rgba(48, 5, 2, .22);
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .btn-portal-white:hover {
+            color: #74140d;
+            background: #fff7f5;
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(48, 5, 2, .28);
         }
 
         .footer-red {
-            background: #65180e;
-            height: 20px;
+            height: 7px;
+            background: #74140d;
         }
 
         .footer-copyright {
-            background: white;
+            background: #fff;
             color: #999;
             font-size: 10px;
             text-align: center;
-            padding: 7px 10px;
+            padding: 13px 10px;
         }
 
         .login-modal {
@@ -910,6 +1065,275 @@
                 scroll-behavior: auto;
             }
         }
+
+
+        /* =========================================================
+           CORPORATE UI REFINEMENT
+           Menjaga warna, aset, teks, section, dan fungsi asli.
+           ========================================================= */
+        :root {
+            --inka-red: #cf2918;
+            --inka-dark-red: #68160d;
+            --inka-text: #292929;
+            --corporate-shadow: 0 18px 45px rgba(26, 31, 38, .10);
+        }
+
+        html { scroll-padding-top: 68px; }
+
+        .landing-header {
+            min-height: 100vh;
+            min-height: 100svh;
+            background-position: center center;
+        }
+
+        .navbar-inka {
+            min-height: 62px;
+            padding: 7px 0;
+            background: rgba(255,255,255,.78);
+            border-bottom: 1px solid rgba(255,255,255,.35);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .navbar-inka.navbar-scrolled {
+            background: rgba(255,255,255,.97);
+            box-shadow: 0 8px 28px rgba(25, 31, 40, .10);
+            border-bottom-color: rgba(0,0,0,.05);
+        }
+
+        .logo-danantara { width: 108px; max-height: 36px; }
+        .logo-inka { width: 76px; height: 32px; }
+        .logo-k3-navbar { width: 33px; height: 33px; margin-left: 10px; }
+
+        .navbar-inka .navbar-nav { gap: clamp(18px, 3vw, 46px) !important; }
+        .navbar-inka .navbar-nav .nav-link {
+            position: relative;
+            color: #292929;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .1px;
+            padding: 10px 1px;
+        }
+        .navbar-inka .navbar-nav .nav-link:hover,
+        .navbar-inka .navbar-nav .nav-link.active,
+        .navbar-inka.navbar-scrolled .navbar-nav .nav-link.active { color: var(--inka-red); }
+        .navbar-inka .navbar-nav .nav-link.active { border-bottom: 0; }
+        .navbar-inka .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 2px;
+            width: 0;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--inka-red);
+            transition: width .25s ease;
+        }
+        .navbar-inka .navbar-nav .nav-link:hover::after,
+        .navbar-inka .navbar-nav .nav-link.active::after { width: 100%; }
+
+        .hero-section {
+            min-height: 560px;
+            padding: 92px 0 55px;
+            align-items: center;
+        }
+        .hero-section > .container { max-width: 1240px; }
+        .hero-content {
+            position: relative;
+            max-width: 620px;
+            padding: 30px 32px;
+            border-left: 4px solid var(--inka-red);
+            border-radius: 0 12px 12px 0;
+            background: linear-gradient(105deg, rgba(10,17,27,.78), rgba(10,17,27,.42) 76%, rgba(10,17,27,.12));
+            box-shadow: 0 22px 60px rgba(0,0,0,.15);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+        .hero-line { width: 54px; height: 4px; margin-bottom: 25px; }
+        .hero-title {
+            max-width: 700px;
+            margin: 0;
+            font-size: clamp(36px, 3.6vw, 48px);
+            font-weight: 700;
+            line-height: 1.16;
+            letter-spacing: -1.1px;
+        }
+        .hero-title span {
+            display: inline-block;
+            margin-top: 5px;
+            color: #ed3829;
+            white-space: normal;
+        }
+        .hero-description {
+            max-width: 525px;
+            margin-top: 17px;
+            margin-bottom: 0;
+            color: rgba(255,255,255,.91);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+        .btn-inka {
+            min-height: 40px;
+            padding: 10px 21px;
+            border-radius: 6px;
+            box-shadow: 0 8px 20px rgba(104,22,13,.22);
+            letter-spacing: .1px;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+        .btn-inka:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(104,22,13,.3); }
+        .hero-slogan { margin-top: 16px; font-size: 10px; color: rgba(255,255,255,.92); }
+        .slogan-line { width: 38px; }
+
+        .about-section { background: #faf7f7; }
+        .about-photo { min-height: 610px; }
+        .about-content { min-height: 610px; padding: clamp(38px, 5vw, 76px); }
+        .about-line { width: 48px; height: 4px; }
+        .about-title { font-size: clamp(27px, 3vw, 40px); line-height: 1.22; letter-spacing: -.7px; }
+        .about-description { max-width: 650px; font-size: 13px; line-height: 2; color: #555; }
+        .about-card {
+            border: 1px solid rgba(35,35,35,.06) !important;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(25,25,25,.055);
+        }
+        .about-card .card-header { padding: 15px 16px !important; border-bottom: 1px solid #f0eeee; }
+        .about-card .card-body { padding: 12px 16px 16px; }
+        .about-icon { width: 35px; height: 35px; border-radius: 8px; }
+        .about-list { font-size: 11px; padding: 8px 0; }
+
+        .about-services {
+            padding-top: 88px !important;
+            padding-bottom: 92px !important;
+            background: linear-gradient(180deg, #fff 0%, #f7f5f5 100%);
+        }
+        .about-services-title { font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -.8px; }
+        .about-services-description { max-width: 570px; font-size: 13px; line-height: 1.9; }
+        .service-card {
+            border: 1px solid rgba(40,40,40,.06) !important;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(20,20,20,.055);
+        }
+        .service-card .card-body { padding: 30px 22px !important; }
+        .service-icon { width: 62px; height: 62px; border-radius: 12px; }
+        .service-card h3 { font-size: 15px !important; }
+        .service-card p { font-size: 12px; line-height: 1.9; }
+
+        .informasi-k3lh { background: #fff5f3; }
+        .k3lh-header { border-top: 1px solid rgba(0,0,0,.04); border-bottom: 1px solid rgba(0,0,0,.05); }
+        .k3lh-header .container-fluid { max-width: 1440px; }
+        .k3lh-header h2 { letter-spacing: -.7px; }
+        .k3lh-banner { min-height: 290px; }
+        .k3lh-promotion { padding: 20px 0 28px; }
+        .k3lh-promotion > .container-fluid { max-width: 1440px; padding-left: clamp(20px, 4vw, 64px) !important; padding-right: clamp(20px, 4vw, 64px) !important; }
+        .k3lh-poster { border-radius: 9px; box-shadow: 0 8px 22px rgba(30,20,20,.10); }
+        .k3lh-poster:hover { box-shadow: 0 16px 32px rgba(30,20,20,.17); }
+        .k3lh-see-all { font-size: 12px; }
+
+
+        .login-modal { border-radius: 14px; box-shadow: 0 24px 70px rgba(0,0,0,.22); }
+        .login-modal-content { padding: 34px 55px 38px; }
+        .login-title { font-size: 22px; font-weight: 700; }
+        .login-form .form-control { height: 42px; font-size: 12px; padding: 9px 15px; }
+
+        @media (max-width: 991.98px) {
+            .navbar-inka { min-height: 66px; }
+            .navbar-inka .navbar-collapse {
+                margin-top: 12px;
+                padding: 12px 16px;
+                background: rgba(255,255,255,.98);
+                border: 1px solid rgba(0,0,0,.06);
+                box-shadow: 0 12px 28px rgba(0,0,0,.10);
+            }
+            .navbar-inka .navbar-collapse .nav-link { color: #292929; }
+            .navbar-inka .navbar-collapse .nav-link.active { color: var(--inka-red); border-left: 0; }
+            .hero-section { min-height: 540px; padding-top: 100px; }
+            .hero-content { max-width: 620px; }
+            .about-photo, .about-content { min-height: 500px; }
+            .k3lh-banner { min-height: 220px; clip-path: none; }
+            .k3lh-banner::before { display: none; }
+        }
+
+        @media (max-width: 767.98px) {
+            .navbar-inka { min-height: 62px; }
+            .logo-danantara { width: 98px; max-height: 34px; }
+            .logo-inka { width: 65px; height: 30px; }
+            .logo-k3-navbar { width: 30px; height: 30px; margin-left: 8px; }
+            .navbar-toggler { margin-left: 10px !important; }
+            .hero-section { min-height: 570px; padding: 95px 0 55px; }
+            .hero-content { padding: 24px 20px; border-left-width: 3px; border-radius: 0 10px 10px 0; }
+            .hero-title { font-size: clamp(30px, 8vw, 38px); letter-spacing: -.8px; line-height: 1.18; }
+            .hero-title span { white-space: normal; }
+            .hero-description { font-size: 12px; line-height: 1.85; margin-top: 18px; }
+            .hero-slogan { align-items: flex-start; font-size: 10px; line-height: 1.6; }
+            .about-photo { height: 310px; min-height: 310px; }
+            .about-content { min-height: 0; padding: 42px 22px; }
+            .about-title { font-size: 28px; }
+            .about-services { padding-top: 62px !important; padding-bottom: 65px !important; }
+            .k3lh-header .d-flex.gap-3 { padding: 30px 22px !important; }
+            .k3lh-promotion > .container-fluid { padding-left: 18px !important; padding-right: 18px !important; }
+            .portal-section { min-height: 0; padding: 42px 20px 52px; }
+            .portal-layout { grid-template-columns: 1fr; gap: 28px; }
+            .portal-notice { width: 100%; max-width: 560px; padding: 28px 25px; }
+            .portal-notice h3 { font-size: 19px; }
+            .portal-notice ol { font-size: 11px; }
+            .portal-action { padding: 8px 0 0; }
+            .portal-content h2 { font-size: clamp(25px, 7vw, 34px); }
+            .portal-content p { font-size: 12px; margin: 12px auto 20px; }
+            .btn-portal-white { min-width: 185px; font-size: 14px; }
+            .login-modal-content { padding: 38px 24px 30px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-content, .btn-inka, .btn-portal-white { transition: none; }
+        }
+
+
+        /* ===== Penyesuaian lebar layout Informasi K3LH ===== */
+        .k3lh-header .container-fluid {
+            width: 100%;
+            max-width: none;
+            padding-left: clamp(20px, 2.4vw, 36px);
+            padding-right: clamp(20px, 2.4vw, 36px);
+        }
+
+        .k3lh-header .d-flex.gap-3 {
+            padding: 30px 0 !important;
+            gap: 16px !important;
+        }
+
+        .k3lh-promotion > .container-fluid {
+            width: 100%;
+            max-width: none;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: clamp(20px, 2.2vw, 34px) !important;
+            padding-right: clamp(20px, 2.2vw, 34px) !important;
+        }
+
+        .k3lh-promotion .row {
+            --bs-gutter-x: 1.1rem;
+        }
+
+        .k3lh-poster {
+            width: 100%;
+        }
+
+        @media (max-width: 991.98px) {
+            .k3lh-header .container-fluid {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+            .k3lh-header .d-flex.gap-3 {
+                padding: 26px 0 !important;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .k3lh-promotion > .container-fluid {
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+            }
+        }
+
     </style>
 </head>
 
@@ -1003,7 +1427,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#layanan">
+                        <a class="nav-link" href="#portal">
                             Layanan Permit
                         </a>
                     </li>
@@ -1012,9 +1436,15 @@
             </div>
 
             <img
-                src="{{ asset('assets/images/logo.png') }}"
-                alt="PT INKA"
-                class="logo-inka ms-auto ms-lg-0">
+        src="{{ asset('assets/images/logo.png') }}"
+        alt="PT INKA"
+        class="logo-inka">
+
+    <!-- Logo K3 -->
+    <img
+        src="{{ asset('assets/images/LOGO K3 BARU.png') }}"
+        alt="Logo K3"
+        class="logo-k3-navbar">
 
             <button
                 class="navbar-toggler ms-3"
@@ -1031,12 +1461,12 @@
         </div>
     </nav>
 
-    <div class="logo-k3-wrapper">
+    <!-- <div class="logo-k3-wrapper">
         <img
-            src="{{ asset('assets/images/LOGO K3.png') }}"
+            src="{{ asset('assets/images/LOGO K3 BARU.png') }}"
             alt="Logo K3"
             class="logo-k3">
-    </div>
+    </div> -->
 
     <section class="hero-section" id="beranda">
         <div class="container">
@@ -1203,112 +1633,6 @@
         </div>
     </div>
 
-    <div class="about-services py-5" id="layanan">
-        <div class="container">
-
-            <div class="text-center mb-4 reveal-up">
-
-                <h2 class="fw-bold mt-2 mb-3 about-services-title">
-                    Layanan Digitalisasi HSE
-                </h2>
-
-                <p class="text-secondary mx-auto about-services-description">
-                    Berbagai layanan untuk mendukung kebutuhan
-                    informasi dan kegiatan Health, Safety,
-                    and Environment.
-                </p>
-
-            </div>
-
-            <div class="row g-3 g-lg-4">
-
-                <div class="col-12 col-sm-6 col-lg-3 reveal-up">
-                    <div class="card service-card h-100 border-0 text-center">
-                        <div class="card-body p-4">
-
-                            <div class="service-icon mx-auto mb-3">
-                                <i class="bi bi-clipboard-check"></i>
-                            </div>
-
-                            <h3 class="fw-semibold fs-6 mb-3">
-                                Patroli dan Inspeksi
-                            </h3>
-
-                            <p class="small text-secondary mb-0">
-                                Informasi mengenai kegiatan pemeriksaan
-                                dan pemantauan kondisi lingkungan kerja.
-                            </p>
-
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-lg-3 reveal-up">
-                    <div class="card service-card h-100 border-0 text-center">
-                        <div class="card-body p-4">
-
-                            <div class="service-icon mx-auto mb-3">
-                                <i class="bi bi-calendar-event"></i>
-                            </div>
-
-                            <h3 class="fw-semibold fs-6 mb-3">
-                                Agenda HSE
-                            </h3>
-
-                            <p class="small text-secondary mb-0">
-                                Informasi kegiatan dan agenda keselamatan,
-                                kesehatan kerja, serta lingkungan.
-                            </p>
-
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-lg-3 reveal-up">
-                    <div class="card service-card h-100 border-0 text-center">
-                        <div class="card-body p-4">
-
-                            <div class="service-icon mx-auto mb-3">
-                                <i class="bi bi-shield-check"></i>
-                            </div>
-
-                            <h3 class="fw-semibold fs-6 mb-3">
-                                Fasilitas Darurat
-                            </h3>
-
-                            <p class="small text-secondary mb-0">
-                                Informasi dan pemantauan fasilitas
-                                pendukung keadaan darurat di lingkungan kerja.
-                            </p>
-
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-lg-3 reveal-up">
-                    <div class="card service-card h-100 border-0 text-center">
-                        <div class="card-body p-4">
-
-                            <div class="service-icon mx-auto mb-3">
-                                <i class="bi bi-file-earmark-text"></i>
-                            </div>
-
-                            <h3 class="fw-semibold fs-6 mb-3">
-                                Layanan Permit
-                            </h3>
-
-                            <p class="small text-secondary mb-0">
-                                Akses informasi mengenai layanan perizinan
-                                dan kebutuhan administrasi terkait HSE.
-                            </p>
-
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
 
 </section>
 
@@ -1484,32 +1808,42 @@
 </section>
 
 <section class="portal-section" id="portal">
-    <div class="container">
-        <div class="text-center portal-content">
+    <div class="portal-layout">
 
+        <div class="portal-notice">
+            <div class="notice-kicker">Informasi Keselamatan</div>
+            <h3>Himbauan K3LH kepada Seluruh Kontraktor &amp; Vendor</h3>
+            <ol>
+                <li>Setiap kontraktor wajib mendapatkan safety induction dari Tim QM &amp; SHE Banyuwangi sebelum melakukan pekerjaan di PT INKA (Persero) Pabrik Banyuwangi.</li>
+                <li>Lakukan pengisian <strong>Monitoring Data Kontraktor</strong> secara online sebelum pekerjaan dimulai.</li>
+                <li>Ajukan <strong>Form Izin Kerja Risiko Tinggi</strong> secara online untuk pekerjaan berisiko tinggi dengan melampirkan JSA dan dokumen pendukung lainnya dalam bentuk PDF.</li>
+                <li>Pembaruan izin kerja risiko tinggi dapat dilakukan secara online dan dikonfirmasikan kepada Tim QM &amp; SHE Banyuwangi.</li>
+                <li>Pastikan form telah disetujui dan divalidasi oleh Tim QM &amp; SHE Banyuwangi.</li>
+                <li>Simpan dokumen izin kerja risiko tinggi selama pekerjaan berlangsung.</li>
+            </ol>
+        </div>
+
+        <div class="portal-action portal-content">
+            <div class="portal-eyebrow">PT Industri Kereta Api (Persero)</div>
             <h2>
                 Digitalisasi HSE
                 <br>
                 PT Industri Kereta Api (Persero)
             </h2>
-
             <p>
                 Mendukung pengelolaan informasi dan pelaksanaan
                 kegiatan HSE melalui satu portal yang terintegrasi.
             </p>
-
             <button
                 type="button"
                 class="btn btn-portal-white"
                 data-bs-toggle="modal"
                 data-bs-target="#loginModal">
-
-                <i class="bi bi-box-arrow-in-right me-2"></i>
+                <i class="bi bi-box-arrow-in-right"></i>
                 Masuk ke Portal
-
             </button>
-
         </div>
+
     </div>
 </section>
 

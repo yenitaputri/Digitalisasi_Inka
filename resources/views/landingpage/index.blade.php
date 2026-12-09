@@ -883,53 +883,172 @@
             padding: 13px 10px;
         }
 
+        /* ===== MODAL LOGIN - CORPORATE REDESIGN ===== */
         .login-modal {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 15px 50px rgba(0,0,0,.15);
+            border: 1px solid rgba(255,255,255,.85);
+            border-radius: 20px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 25px 80px rgba(35,10,8,.25);
         }
 
         .login-modal-content {
-            padding: 24px 55px 30px;
+            position: relative;
+            padding: 42px 48px 38px;
+            background:
+                radial-gradient(circle at top right, rgba(207,41,24,.07), transparent 45%),
+                #fff;
         }
 
         .login-title {
             text-align: center;
-            font-size: 18px;
-            font-weight: 600;
-            margin: 12px 0 26px;
+            color: #292929;
+            font-size: 25px;
+            font-weight: 700;
+            margin: 8px 0 7px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0 0 28px;
         }
 
         .login-form {
-            max-width: 340px;
+            max-width: 370px;
             margin: auto;
         }
 
         .login-form .form-label {
+            display: block;
+            color: #444;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .login-form .input-group {
+            display: flex;
+            align-items: stretch;
+            width: 100%;
+            min-height: 48px;
+            overflow: hidden;
+            border: 1px solid #e5e5e5;
+            border-radius: 11px;
+            background: #f8f9fc;
+            transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+
+        .login-form .input-group:focus-within {
+            border-color: #cf2918;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(207,41,24,.09);
+        }
+
+        .login-form .input-group-text {
+            display: flex;
+            flex: 0 0 46px;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            padding: 0;
+            border: 0 !important;
+            border-radius: 0;
+            background: transparent !important;
+            color: #a52a1e;
+            font-size: 15px;
         }
 
         .login-form .form-control {
-            height: 35px;
-            border-radius: 30px;
-            font-size: 11px;
+            display: block;
+            flex: 1 1 auto;
+            width: 1%;
+            min-width: 0;
+            height: 48px;
+            padding: 10px 13px;
+            border: 0 !important;
+            border-radius: 0;
+            outline: 0;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #333;
+            font-size: 12px;
+        }
+
+        .login-form .form-control::placeholder {
+            color: #a5a5a5;
+            opacity: 1;
+        }
+
+        .login-form .form-control:focus {
+            border: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .login-form .password-toggle {
+            display: flex;
+            flex: 0 0 44px;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            padding: 0;
+            border: 0 !important;
+            border-radius: 0;
+            background: transparent !important;
+            color: #888;
+            transition: color .2s ease;
+        }
+
+        .login-form .password-toggle:hover {
+            color: #cf2918;
         }
 
         .login-submit {
             width: 100%;
-            height: 42px;
+            height: 47px;
             margin-top: 12px;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #68160d 0%, #a51e13 48%, #cf2918 100%);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            box-shadow: 0 8px 20px rgba(150,28,17,.22);
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+
+        .login-submit:hover {
+            color: #fff;
+            background: linear-gradient(100deg, #7a1b11 0%, #b22216 48%, #e23825 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(150,28,17,.30);
         }
 
         .modal-close {
             position: absolute;
-            top: 13px;
-            right: 18px;
-            background: transparent;
-            border: none;
-            font-size: 25px;
+            top: 15px;
+            right: 17px;
             z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 50%;
+            background: #f5f5f5;
+            color: #555;
+            font-size: 14px;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .modal-close:hover {
+            background: #fff0ed;
+            color: #cf2918;
         }
 
         @media (max-width: 991.98px) {
@@ -1974,7 +2093,7 @@
     aria-labelledby="loginTitle"
     aria-hidden="true">
 
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-md">
 
         <div class="modal-content login-modal position-relative">
 
@@ -1983,64 +2102,97 @@
                 class="modal-close"
                 data-bs-dismiss="modal"
                 aria-label="Tutup">
-
                 <i class="bi bi-x-lg"></i>
-
             </button>
 
             <div class="login-modal-content">
+
+                <div class="text-center mb-3">
+                    <div
+                        class="d-inline-flex align-items-center justify-content-center rounded-circle"
+                        style="width:56px;height:56px;background:linear-gradient(135deg,#68160d,#cf2918);color:#fff;font-size:23px;box-shadow:0 8px 20px rgba(150,28,17,.20);">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+                </div>
 
                 <h2 class="login-title" id="loginTitle">
                     Selamat Datang
                 </h2>
 
-                <form class="login-form" id="loginForm">
-                    @csrf
+                <p class="login-subtitle">
+                    Silakan masuk untuk mengakses Portal Digitalisasi HSE.
+                </p>
+
+                <form
+    class="login-form"
+    id="loginForm"
+    action="{{ route('login.process') }}"
+    method="POST">
+
+    @csrf
 
                     <div class="mb-3">
-
                         <label for="username" class="form-label">
                             Username
                         </label>
 
-                        <input
-                            type="text"
-                            id="username"
-                            name="username"
-                            class="form-control"
-                            placeholder="Masukkan username anda"
-                            autocomplete="username"
-                            required>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-person"></i>
+                            </span>
 
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                class="form-control"
+                                placeholder="Masukkan username anda"
+                                autocomplete="username"
+                                required>
+                        </div>
                     </div>
 
                     <div class="mb-3">
-
                         <label for="password" class="form-label">
                             Password
                         </label>
 
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            class="form-control"
-                            placeholder="Masukkan password anda"
-                            autocomplete="current-password"
-                            required>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-lock"></i>
+                            </span>
 
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-control"
+                                placeholder="Masukkan password anda"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="togglePassword"
+                                aria-label="Tampilkan password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <button
                         type="submit"
-                        class="btn btn-inka login-submit">
-
-                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                        class="btn login-submit">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
                         Masuk
-
                     </button>
-
                 </form>
+
+                <p class="text-center mt-4 mb-0"
+                   style="font-size:10px;color:#aaa;">
+                    PT Industri Kereta Api (Persero)
+                </p>
 
             </div>
         </div>
@@ -2202,10 +2354,29 @@
             openedFromGallery = false;
         });
 
-        document.getElementById('loginForm')
-            .addEventListener('submit', function (event) {
-                event.preventDefault();
+        // document.getElementById('loginForm')
+        //     .addEventListener('submit', function (event) {
+        //         event.preventDefault();
+        //     });
+
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        if (togglePassword && passwordInput) {
+            togglePassword.addEventListener('click', function () {
+                const isPassword = passwordInput.type === 'password';
+
+                passwordInput.type = isPassword ? 'text' : 'password';
+                this.innerHTML = isPassword
+                    ? '<i class="bi bi-eye-slash"></i>'
+                    : '<i class="bi bi-eye"></i>';
+
+                this.setAttribute(
+                    'aria-label',
+                    isPassword ? 'Sembunyikan password' : 'Tampilkan password'
+                );
             });
+        }
 
     });
 </script>
